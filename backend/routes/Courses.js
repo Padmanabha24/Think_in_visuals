@@ -1,0 +1,139 @@
+// routes/courses.js
+const express = require('express');
+const router = express.Router();
+const Course = require('../models/Course');
+
+// GET all courses (for homepage)
+router.get('/', async (req, res) => {
+  try {
+    const courses = await Course.find()
+      .select('-lessons')     // don't send full lesson list in overview
+      .sort({ createdAt: -1 });
+    res.json(courses);
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+});
+
+// GET courses with search (for homepage search bar)
+router.get('/search', async (req, res) => {
+  const { q } = req.query;
+  if (!q) return res.json([]);
+
+  try {
+    const courses = await Course.find({
+      $or: [
+        { title:     { $regex: q, $options: 'i' } },
+        { category:  { $regex: q, $options: 'i' } },
+      ],
+    }).select('-lessons');
+
+    res.json(courses);
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+});
+
+// GET single course + all lessons (for course detail / lessons page)
+router.get('/:id', async (req, res) => {
+  try {
+    const course = await Course.findById(req.params.id);
+    if (!course) {
+      return res.status(404).json({ message: 'Course not found' });
+    }
+    res.json(course);
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+});
+
+// POST /api/courses  → Create a new course
+router.post('/', async (req, res) => {
+  try {
+    const {
+      title,
+      category,
+      level,
+      thumbnail,
+      description,
+      lessons = [],           // array of lesson objects
+    } = req.body;
+
+    // Basic validation
+    if (!title || !category || !level || !description) {
+      return res.status(400).json({ 
+        message: 'Missing required fields: title, category, level, description' 
+      });
+    }
+
+    if (!Array.isArray(lessons)) {
+      return res.status(400).json({ message: 'lessons must be an array' });
+    }
+
+    // Optional: validate level and category enums
+    const validLevels = ['Beginner', 'Intermediate', 'Advanced'];
+    if (!validLevels.includes(level)) {
+      return res.status(400).json({ 
+        message: `Invalid level. Must be one of: ${validLevels.join(', ')}` 
+      });
+    }
+
+    const validCategories = [
+      "Web Development",
+      "Frontend",
+      "Backend",
+      "Mobile Development",
+      "Data Science",
+      "Machine Learning",
+      "UI/UX Design",
+      "DevOps",
+      "Cybersecurity",
+      "Cloud Computing",
+      "Other",
+    ];
+    if (!validCategories.includes(category)) {
+      return res.status(400).json({ 
+        message: `Invalid category. Must be one of: ${validCategories.join(', ')}` 
+      });
+    }
+
+    // Validate lessons
+    for (let i = 0; i < lessons.length; i++) {
+      const lesson = lessons[i];
+      if (!lesson.title || !lesson.duration || !lesson.order) {
+        return res.status(400).json({ 
+          message: `Lesson ${i+1} missing required fields: title, duration, order` 
+        });
+      }
+    }
+
+    // Create new course document
+    const newCourse = new Course({
+      title,
+      category,
+      level,
+      thumbnail,
+      description,
+      lessons: lessons.map((lesson, index) => ({
+        title: lesson.title,
+        duration: lesson.duration,
+        order: lesson.order ?? (index + 1),
+        videoUrl: lesson.videoUrl,
+        description: lesson.description,
+      })),
+    });
+
+    const savedCourse = await newCourse.save();
+
+    // Return the created course (with lessons included)
+    res.status(201).json(savedCourse);
+  } catch (err) {
+    console.error('Error creating course:', err);
+    res.status(500).json({ 
+      message: 'Server error while creating course', 
+      error: err.message 
+    });
+  }
+});
+
+module.exports = router;
