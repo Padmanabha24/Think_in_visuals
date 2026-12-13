@@ -3,7 +3,7 @@ import { useState, useEffect, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { BookOpen, Users, Clock, Search, Filter } from 'lucide-react';
-import Navbar from './Navbar';
+// import Navbar from './Navbar';
 
 const API_BASE = "http://localhost:8000";
 
@@ -90,7 +90,7 @@ export default function AllCourses() {
 
   return (
     <>
-      <Navbar />
+      {/* <Navbar /> */}
 
       <div className="min-h-screen bg-gray-50 py-10 px-6">
         <div className="max-w-7xl mx-auto">

@@ -1,12 +1,15 @@
 // src/components/Navbar.jsx
 import React, { useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Menu, X, BookOpen, Home, Layout, Users, FileText, Bell, Search, User } from 'lucide-react';
+
 
 const Navbar = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
   const location = useLocation(); // To highlight active link
+  const navigate=useNavigate();
+
 
   const toggleMobileMenu = () => {
     setIsMobileMenuOpen(!isMobileMenuOpen);
@@ -19,9 +22,9 @@ const Navbar = () => {
   const navLinks = [
     { name: 'Home', icon: Home, path: '/' },
     { name: 'Courses', icon: BookOpen, path: '/AllCourses' },
-    { name: 'My Learning', icon: Layout, path: '/my-learning' },
-    { name: 'Community', icon: Users, path: '/community' },
-    { name: 'Resources', icon: FileText, path: '/resources' },
+    { name: 'Articles', icon: Layout, path: '/ArticleList' },
+    { name: 'About us', icon: Users, path: '/community' },
+    // { name: 'Resources', icon: FileText, path: '/resources' },
   ];
 
   const isActive = (path) => location.pathname === path;
@@ -36,8 +39,11 @@ const Navbar = () => {
               <div className="bg-gradient-to-r from-blue-600 to-purple-600 p-2 rounded-lg">
                 <BookOpen className="h-6 w-6 text-white" />
               </div>
-              <span className="ml-3 text-xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+              <span  className="ml-3 text-xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+                <button onClick= {() => navigate("/")}>
                 Think in visuals
+                </button>
+                
               </span>
             </div>
           </div>

@@ -2,6 +2,7 @@
 const express = require('express');
 const router = express.Router();
 const Course = require('../models/Course');
+const mongoose = require('mongoose');
 
 // GET all courses (for homepage)
 router.get('/', async (req, res) => {
@@ -36,6 +37,12 @@ router.get('/search', async (req, res) => {
 
 // GET single course + all lessons (for course detail / lessons page)
 router.get('/:id', async (req, res) => {
+  const { id } = req.params;
+
+  if (!mongoose.Types.ObjectId.isValid(id)) {
+    return res.status(400).json({ message: 'Invalid Course ID format' });
+  }
+
   try {
     const course = await Course.findById(req.params.id);
     if (!course) {

@@ -1,6 +1,4 @@
-// AdminPanel.jsx
 import { useState, useEffect } from "react";
-import Navbar from "../components/Navbar";
 import LexicalEditor from "./LexicalEditor";
 import { Plus, Search } from "lucide-react";
 
@@ -8,8 +6,10 @@ function AdminPanel() {
   const [showEditor, setShowEditor] = useState(false);
   const [search, setSearch] = useState("");
 
+  // This holds the list of all fetched courses
   const [courses, setCourses] = useState([]);
 
+  // This holds the form data for a single new course
   const [course, setCourse] = useState({
     title: "",
     category: "Web Development",
@@ -25,7 +25,7 @@ function AdminPanel() {
 
   const fetchCourses = async () => {
     try {
-      const res = await fetch('/api/courses');
+      const res = await fetch('http://localhost:8000/api/courses');
       const data = await res.json();
       setCourses(data);
     } catch (err) {
@@ -64,13 +64,13 @@ function AdminPanel() {
     }
   };
 
+
   const filteredCourses = courses.filter((c) =>
     c.title.toLowerCase().includes(search.toLowerCase())
   );
 
   return (
     <div className="min-h-screen bg-slate-50">
-      <Navbar />
 
       <div className="max-w-6xl mx-auto p-8">
         {/* Header */}
@@ -97,6 +97,9 @@ function AdminPanel() {
         </div>
 
         {/* COURSE LIST */}
+        <div className="text-semibold bg-blue-700 text-white mb-3 px-3 font-semibold border border-0  rounded-md w-fit">
+  <span>Courses</span>
+</div>
         {!showEditor && (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {filteredCourses.length === 0 && (
@@ -105,21 +108,21 @@ function AdminPanel() {
               </p>
             )}
 
-            {filteredCourses.map((course) => (
+            {filteredCourses.map((c) => (
               <div
-                key={course._id}
+                key={c._id}
                 className="bg-white rounded-xl shadow-md p-5 hover:shadow-lg transition"
               >
                 <h3 className="font-semibold text-lg">
-                  {course.title}
+                  {c.title}
                 </h3>
                 <p className="text-sm text-gray-500 mt-1">
-                  {course.level}
+                  {c.level}
                 </p>
 
                 <div className="mt-4 flex justify-between">
                   <span className="text-xs bg-indigo-100 text-indigo-600 px-2 py-1 rounded">
-                    {course.category}
+                    {c.category}
                   </span>
                   <button className="text-indigo-600 text-sm hover:underline">
                     View

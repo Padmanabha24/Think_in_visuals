@@ -106,7 +106,7 @@ courseSchema.pre("save", function (next) {
     this.lessonsCount = this.lessons ? this.lessons.length : 0;
   }
 
-  // next();   // ← MUST be called to continue the save operation
+  next();   // ← MUST be called to continue the save operation
 });
 
 module.exports = mongoose.model("Course", courseSchema);

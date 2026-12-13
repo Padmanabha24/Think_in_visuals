@@ -5,7 +5,9 @@ const cors = require('cors');
 const mongoose = require('mongoose');
 
 const courseRoutes = require('./routes/Courses.js');
+const articleRoutes=require('./routes/Article.js')
 
+ 
 const app = express();
 
 // Middleware
@@ -14,6 +16,7 @@ app.use(express.json());
  
 // Routes
 app.use('/api/courses', courseRoutes);
+app.use('/api', articleRoutes);
 
 // Health check
 app.get('/', (req, res) => {
@@ -27,4 +30,5 @@ connectDB();
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
+  
 });

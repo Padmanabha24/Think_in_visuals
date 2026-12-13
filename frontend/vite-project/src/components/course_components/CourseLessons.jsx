@@ -1,9 +1,10 @@
 // src/pages/CourseLessons.jsx
 import { useState, useEffect } from "react";
 import { Play, Clock, AlertCircle } from "lucide-react";
-import Navbar from "./Navbar";
+// import Navbar from "./Navbar";
 import { useParams, useNavigate } from "react-router-dom";
 import axios from "axios";
+import CourseDetail from "./CourseDetail";
 
 const API_BASE = "http://localhost:8000"; // ← your confirmed backend port
 
@@ -24,6 +25,15 @@ export default function CourseLessons() {
 
     fetchCourse();
   }, [id]);
+
+// In CourseLessons.jsx
+const handleCourseDetailPage = (courseId) => {
+  if (!courseId || courseId === "undefined") {
+    console.error("Navigation blocked: Course ID is missing.");
+    return;
+  }
+  navigate(`/CourseDetail/${courseId}`);
+};
 
   const fetchCourse = async () => {
     setLoading(true);
@@ -107,7 +117,7 @@ export default function CourseLessons() {
 
   return (
     <div className="min-h-screen bg-slate-50">
-      <Navbar />
+      {/* <Navbar /> */}
 
       <div className="max-w-4xl mx-auto px-6 py-10">
         {/* Course Header */}
@@ -156,16 +166,14 @@ export default function CourseLessons() {
                       <p className="font-semibold text-gray-800">
                         {index + 1}. {lesson.title}
                       </p>
-                      <p className="text-sm text-gray-500 flex items-center gap-1 mt-1">
-                        <Clock className="h-3.5 w-3.5" />
-                        {lesson.duration}
-                      </p>
                     </div>
                   </div>
-
-                  <span className="text-sm text-indigo-600 font-medium whitespace-nowrap">
-                    Watch →
-                  </span>
+                  <button
+                    className="text-sm text-indigo-600 font-medium whitespace-nowrap"
+                    onClick={() => handleCourseDetailPage(id)}
+                  >
+                    Read →
+                  </button>
                 </div>
               ))
           ) : (
