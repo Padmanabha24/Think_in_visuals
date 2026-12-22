@@ -31,6 +31,7 @@ function App() {
         <Route path='/AllCourses' element={<AllCourses />} />
         <Route path='/Article' element={<Article />} />
         <Route path='/ArticleList' element={<ArticleList />} />
+        <Route path="/article/:slug" element={<Article />} />
        
 
       </Routes>

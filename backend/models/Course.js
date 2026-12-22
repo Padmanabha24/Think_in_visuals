@@ -1,5 +1,6 @@
 // models/Course.js
 const mongoose = require('mongoose');
+const crypto = require('crypto');
 
 const lessonSchema = new mongoose.Schema({
   title: {
@@ -92,21 +93,21 @@ const courseSchema = new mongoose.Schema(
 // Auto-generate slug from title
 // models/Course.js
 
-courseSchema.pre("save", function (next) {
-  // Generate slug if title changed
+
+
+courseSchema.pre("save", function () {
   if (this.isModified("title")) {
-    this.slug = this.title
+    const baseSlug = this.title
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, "-")
       .replace(/(^-|-$)/g, "");
+    const suffix = crypto.randomBytes(3).toString("hex");
+    this.slug = `${baseSlug}-${suffix}`;
   }
 
-  // Keep lessonsCount in sync with actual lessons array length
   if (this.isModified("lessons") || this.isNew) {
     this.lessonsCount = this.lessons ? this.lessons.length : 0;
   }
-
-  next();   // ← MUST be called to continue the save operation
 });
 
 module.exports = mongoose.model("Course", courseSchema);

@@ -143,4 +143,98 @@ router.post('/', async (req, res) => {
   }
 });
 
+// PUT update course by ID
+router.put('/:id', async (req, res) => {
+  try {
+    const { id } = req.params;
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      return res.status(400).json({ message: 'Invalid course ID' });
+    }
+
+    const course = await Course.findById(id);
+    if (!course) {
+      return res.status(404).json({ message: 'Course not found' });
+    }
+
+    // Update fields and call .save() so your pre('save') hook
+    // keeps `slug` and `lessonsCount` in sync
+    const allowedFields = [
+      'title',
+      'category',
+      'level',
+      'thumbnail',
+      'description',
+      'lessons',
+      'published',
+    ];
+
+    allowedFields.forEach((field) => {
+      if (req.body[field] !== undefined) {
+        course[field] = req.body[field];
+      }
+    });
+
+    const updatedCourse = await course.save();
+    res.status(200).json(updatedCourse);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+// DELETE course by ID
+router.delete('/:id', async (req, res) => {
+  try {
+    const { id } = req.params;
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      return res.status(400).json({ message: 'Invalid course ID' });
+    }
+
+    const deletedCourse = await Course.findByIdAndDelete(id);
+    if (!deletedCourse) {
+      return res.status(404).json({ message: 'Course not found' });
+    }
+
+    res.status(200).json({
+      message: 'Course deleted successfully',
+      course: deletedCourse,
+    });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+// DELETE a specific lesson from a course
+router.delete('/:courseId/lessons/:lessonId', async (req, res) => {
+  try {
+    const { courseId, lessonId } = req.params;
+
+    if (
+      !mongoose.Types.ObjectId.isValid(courseId) ||
+      !mongoose.Types.ObjectId.isValid(lessonId)
+    ) {
+      return res.status(400).json({ message: 'Invalid course or lesson ID' });
+    }
+
+    const course = await Course.findById(courseId);
+    if (!course) {
+      return res.status(404).json({ message: 'Course not found' });
+    }
+
+    const lesson = course.lessons.id(lessonId);
+    if (!lesson) {
+      return res.status(404).json({ message: 'Lesson not found' });
+    }
+
+    lesson.deleteOne();
+    await course.save(); // Triggers pre('save') hook to update lessonsCount
+
+    res.status(200).json({
+      message: 'Lesson deleted successfully',
+      course,
+    });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
 module.exports = router;
