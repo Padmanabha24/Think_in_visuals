@@ -4,6 +4,8 @@ const router = express.Router();
 const Course = require('../models/Course');
 const mongoose = require('mongoose');
 
+const verifyAdmin = require("../middleware/authMiddleware");
+
 // GET all courses (for homepage)
 router.get('/', async (req, res) => {
   try {
@@ -55,7 +57,7 @@ router.get('/:id', async (req, res) => {
 });
 
 // POST /api/courses  → Create a new course
-router.post('/', async (req, res) => {
+router.post('/', verifyAdmin, async (req, res) => {
   try {
     const {
       title,
@@ -144,7 +146,7 @@ router.post('/', async (req, res) => {
 });
 
 // PUT update course by ID
-router.put('/:id', async (req, res) => {
+router.put('/:id',verifyAdmin, async (req, res) => {
   try {
     const { id } = req.params;
     if (!mongoose.Types.ObjectId.isValid(id)) {
@@ -182,7 +184,7 @@ router.put('/:id', async (req, res) => {
 });
 
 // DELETE course by ID
-router.delete('/:id', async (req, res) => {
+router.delete('/:id', verifyAdmin, async (req, res) => {
   try {
     const { id } = req.params;
     if (!mongoose.Types.ObjectId.isValid(id)) {
@@ -204,7 +206,7 @@ router.delete('/:id', async (req, res) => {
 });
 
 // DELETE a specific lesson from a course
-router.delete('/:courseId/lessons/:lessonId', async (req, res) => {
+router.delete('/:courseId/lessons/:lessonId', verifyAdmin, async (req, res) => {
   try {
     const { courseId, lessonId } = req.params;
 

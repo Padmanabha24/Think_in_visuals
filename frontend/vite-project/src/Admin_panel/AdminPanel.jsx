@@ -15,6 +15,9 @@ import {
   XCircle,
 } from "lucide-react";
 
+import LogoutButton from "./LogoutButton";
+import { apiFetch } from "./apiFetch";
+
 const API_BASE = "http://localhost:8000/api";
 
 const DEFAULT_THUMBNAIL =
@@ -90,7 +93,6 @@ function AdminPanel() {
 
   const handleEditCourse = async (item) => {
     try {
-      // Fetch full course to ensure lessons & description are loaded
       const res = await fetch(`${API_BASE}/courses/${item._id}`);
       const fullCourse = res.ok ? await res.json() : item;
 
@@ -127,15 +129,14 @@ function AdminPanel() {
     }
 
     const isEditing = Boolean(editingCourseId);
-    const url = isEditing
-      ? `${API_BASE}/courses/${editingCourseId}`
-      : `${API_BASE}/courses`;
+    const endpoint = isEditing
+      ? `/api/courses/${editingCourseId}`
+      : `/api/courses`;
     const method = isEditing ? "PUT" : "POST";
 
     try {
-      const res = await fetch(url, {
+      const res = await apiFetch(endpoint, {
         method,
-        headers: { "Content-Type": "application/json" },
         body: JSON.stringify(course),
       });
       if (res.ok) {
@@ -155,7 +156,7 @@ function AdminPanel() {
     if (!window.confirm("Delete this course and all its lessons?")) return;
 
     try {
-      const res = await fetch(`${API_BASE}/courses/${id}`, {
+      const res = await apiFetch(`/api/courses/${id}`, {
         method: "DELETE",
       });
       if (res.ok) {
@@ -213,30 +214,29 @@ function AdminPanel() {
 
   const handleDeleteLesson = async (index) => {
     const lessonToDelete = course.lessons[index];
-  
-    // If editing an existing course and the lesson is already saved in MongoDB
+
     if (editingCourseId && lessonToDelete?._id) {
       if (!window.confirm(`Delete lesson "${lessonToDelete.title}"?`)) return;
-  
+
       try {
-        const res = await fetch(
-          `${API_BASE}/courses/${editingCourseId}/lessons/${lessonToDelete._id}`,
+        const res = await apiFetch(
+          `/api/courses/${editingCourseId}/lessons/${lessonToDelete._id}`,
           { method: "DELETE" }
         );
         if (!res.ok) {
           alert("Failed to delete lesson");
           return;
         }
-        await fetchCourses(); // keep lesson count in sync on the main list
+        await fetchCourses();
       } catch (err) {
         console.error("Error deleting lesson:", err);
         return;
       }
     }
-  
+
     const updated = course.lessons.filter((_, i) => i !== index);
     setCourse((prev) => ({ ...prev, lessons: updated }));
-  
+
     if (editingLessonIndex === index) {
       setEditingLessonIndex(null);
       setLessonForm({ ...INITIAL_LESSON, order: updated.length + 1 });
@@ -282,15 +282,14 @@ function AdminPanel() {
     }
 
     const isEditing = Boolean(editingArticleId);
-    const url = isEditing
-      ? `${API_BASE}/article/${editingArticleId}`
-      : `${API_BASE}/article`;
+    const endpoint = isEditing
+      ? `/api/article/${editingArticleId}`
+      : `/api/article`;
     const method = isEditing ? "PUT" : "POST";
 
     try {
-      const res = await fetch(url, {
+      const res = await apiFetch(endpoint, {
         method,
-        headers: { "Content-Type": "application/json" },
         body: JSON.stringify(article),
       });
 
@@ -311,7 +310,7 @@ function AdminPanel() {
     if (!window.confirm("Delete this article?")) return;
 
     try {
-      const res = await fetch(`${API_BASE}/article/${id}`, {
+      const res = await apiFetch(`/api/article/${id}`, {
         method: "DELETE",
       });
       if (res.ok) {
@@ -408,6 +407,10 @@ function AdminPanel() {
             </span>
           </button>
         </nav>
+
+        <div className="p-4 border-t border-slate-800">
+          <LogoutButton />
+        </div>
       </aside>
 
       {/* MAIN CONTENT */}
@@ -443,7 +446,7 @@ function AdminPanel() {
 
               {!showCourseEditor ? (
                 <>
-                  {/* Search & Filters (from AllCourses.jsx) */}
+                  {/* Search & Filters */}
                   <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-5 mb-8">
                     <div className="flex flex-col md:flex-row gap-4 md:items-end">
                       <div className="flex-1 relative">
@@ -687,7 +690,6 @@ function AdminPanel() {
                       Lessons ({course.lessons.length})
                     </h3>
 
-                    {/* Existing Lessons List */}
                     {course.lessons.length > 0 && (
                       <div className="space-y-2 mb-6">
                         {course.lessons.map((lesson, idx) => (

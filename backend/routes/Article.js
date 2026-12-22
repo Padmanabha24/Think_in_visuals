@@ -2,6 +2,7 @@ const express = require('express');
 const router = express.Router();
 const Article = require('../models/Article');
 const mongoose = require('mongoose');
+const verifyAdmin = require("../middleware/authMiddleware");
 
 // GET all articles (include slug & createdAt)
 router.get('/article', async (req, res) => {
@@ -34,7 +35,7 @@ router.get('/article/:slug', async (req, res) => {
 });
 
 // POST new article
-router.post('/article', async (req, res) => {
+router.post('/article', verifyAdmin, async (req, res) => {
   try {
     const { title, body, lable, codeLang, sourceCode } = req.body;
     const newArticle = new Article({
@@ -53,7 +54,7 @@ router.post('/article', async (req, res) => {
 });
 
 /// PUT update article by ID
-router.put('/article/:id', async (req, res) => {
+router.put('/article/:id', verifyAdmin, async (req, res) => {
   try {
     const { id } = req.params;
     if (!mongoose.Types.ObjectId.isValid(id)) {
@@ -77,7 +78,7 @@ router.put('/article/:id', async (req, res) => {
 });
 
 // DELETE article by ID
-router.delete('/article/:id', async (req, res) => {
+router.delete('/article/:id', verifyAdmin, async (req, res) => {
   try {
     const { id } = req.params;
     if (!mongoose.Types.ObjectId.isValid(id)) {

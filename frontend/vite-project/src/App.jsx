@@ -1,43 +1,52 @@
-import { useState } from 'react'
-import './App.css'
-import Navbar from './components/Navbar.jsx'
-import HomePage from './components/HomePage'
-// import { Home } from 'lucide-react'
+import './App.css';
+import Navbar from './components/Navbar.jsx';
+import HomePage from './components/HomePage';
 import { BrowserRouter as Router, Routes, Route, Outlet } from "react-router-dom";
-// import ConceptVisualizer from './components/ConceptVisualizer'
-import AdminPanel from './Admin_panel/AdminPanel';
+
 import CourseLessons from './components/course_components/CourseLessons.jsx';
 import CourseDetail from './components/course_components/CourseDetail.jsx';
-import AllCourses from './components/course_components/AllCourses.jsx'
+import AllCourses from './components/course_components/AllCourses.jsx';
 import Article from './components/Articles/Article.jsx';
-import ArticleList from './components/Articles/ArticleList.jsx'
+import ArticleList from './components/Articles/ArticleList.jsx';
 
-function App() {
-  const [count, setCount] = useState(0)
-     
+import AdminPanel from "./Admin_panel/AdminPanel";
+import AdminLogin from "./Admin_panel/AdminLogin";
+import ProtectedRoute from "./components/ProtectedRoute";
+
+// Only routes nested inside this will show the Navbar
+function PublicLayout() {
   return (
     <>
-      
-        
-
-      <Router>
       <Navbar />
-      <Routes>
-        <Route path="/" element={<HomePage />} />
-        {/* <Route path="/ConceptVisualizer" element={<ConceptVisualizer />} /> */}
-        <Route path="/AdminPanel" element={<AdminPanel  />} />
-        <Route path="/courselessons/:id" element={<CourseLessons />} />
-        <Route path="/CourseDetail/:id" element={<CourseDetail />} />
-        <Route path='/AllCourses' element={<AllCourses />} />
-        <Route path='/Article' element={<Article />} />
-        <Route path='/ArticleList' element={<ArticleList />} />
-        <Route path="/article/:slug" element={<Article />} />
-       
-
-      </Routes>
-    </Router>
+      <Outlet />
     </>
-  )
+  );
 }
 
-export default App
+function App() {
+  return (
+    <Router>
+      <Routes>
+        {/* Public pages WITH Navbar */}
+        <Route element={<PublicLayout />}>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/courselessons/:id" element={<CourseLessons />} />
+          <Route path="/CourseDetail/:id" element={<CourseDetail />} />
+          <Route path="/AllCourses" element={<AllCourses />} />
+          <Route path="/Article" element={<Article />} />
+          <Route path="/ArticleList" element={<ArticleList />} />
+          <Route path="/article/:slug" element={<Article />} />
+        </Route>
+
+        {/* Admin pages WITHOUT Navbar */}
+        <Route path="/admin/login" element={<AdminLogin />} />
+
+        <Route element={<ProtectedRoute />}>
+          <Route path="/AdminPanel" element={<AdminPanel />} />
+        </Route>
+      </Routes>
+    </Router>
+  );
+}
+
+export default App;
