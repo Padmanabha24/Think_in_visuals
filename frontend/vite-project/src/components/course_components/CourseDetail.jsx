@@ -16,7 +16,7 @@ import {
 // Uncomment and import when you have it
 // import LexicalReader from "../components/LexicalReader";
 
-const API_BASE = "http://localhost:8000";
+import { API_URL } from "../../config";
 
 export default function CourseDetail() {
   const { id } = useParams();
@@ -49,7 +49,7 @@ export default function CourseDetail() {
     setError(null);
 
     try {
-      const response = await axios.get(`${API_BASE}/api/courses/${id}`);
+      const response = await axios.get(`${API_URL}/api/courses/${id}`);
       const courseData = response.data;
       setCourse(courseData);
 

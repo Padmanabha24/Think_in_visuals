@@ -1,4 +1,5 @@
-const BASE_URL = "http://localhost:8000";
+// const BASE_URL = "http://localhost:8000";
+import { API_URL } from "../config";
 
 export async function apiFetch(endpoint, options = {}) {
   const token = localStorage.getItem("adminToken");
@@ -9,7 +10,7 @@ export async function apiFetch(endpoint, options = {}) {
     ...options.headers,
   };
 
-  const res = await fetch(`${BASE_URL}${endpoint}`, {
+  const res = await fetch(`${API_URL}${endpoint}`, {
     ...options,
     headers,
   });

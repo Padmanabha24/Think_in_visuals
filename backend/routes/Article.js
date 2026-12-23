@@ -30,7 +30,7 @@ router.get('/article/:slug', async (req, res) => {
     }
     res.status(200).json(article);
   } catch (err) {
-    res.status(500).json({ error: err.message });
+    res.status(500).json({ message: "Internal server error" });
   }
 });
 
@@ -49,14 +49,14 @@ router.post('/article', verifyAdmin, async (req, res) => {
     const saveArticle = await newArticle.save();
     res.status(200).json(saveArticle);
   } catch (err) {
-    res.status(500).json({ error: err.message });
+    res.status(500).json({ message: "Internal server error" });
   }
 });
 
 /// PUT update article by ID
 router.put('/article/:id', verifyAdmin, async (req, res) => {
   try {
-    const { id } = req.params;
+    const { title, body, lable, codeLang, sourceCode } = req.body;
     if (!mongoose.Types.ObjectId.isValid(id)) {
       return res.status(400).json({ message: 'Invalid article ID' });
     }
@@ -73,7 +73,7 @@ router.put('/article/:id', verifyAdmin, async (req, res) => {
 
     res.status(200).json(updatedArticle);
   } catch (err) {
-    res.status(500).json({ error: err.message });
+    res.status(500).json({ message: "Internal server error" });
   }
 });
 
@@ -93,7 +93,7 @@ router.delete('/article/:id', verifyAdmin, async (req, res) => {
 
     res.status(200).json({ message: 'Article deleted successfully', article: deletedArticle });
   } catch (err) {
-    res.status(500).json({ error: err.message });
+    res.status(500).json({ message: "Internal server error" });
   }
 });
 

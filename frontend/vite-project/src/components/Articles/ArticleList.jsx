@@ -1,7 +1,10 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { Link } from 'react-router-dom';
 
-const API_URL = 'http://localhost:8000/api/article';
+// const API_URL = 'http://localhost:8000/api/article';
+
+import { API_URL } from "../../config";
+
 const BATCH_SIZE = 6;
 
 const formatDate = (value) => {
@@ -227,7 +230,7 @@ export default function ArticleList() {
       try {
         setLoading(true);
         setError('');
-        const response = await fetch(API_URL, { signal: controller.signal });
+        const response = await fetch(`${API_URL}/api/courses`, { signal: controller.signal });
         if (!response.ok) throw new Error('We could not load the articles. Please try again.');
         const data = await response.json();
         setArticles(Array.isArray(data) ? data : []);

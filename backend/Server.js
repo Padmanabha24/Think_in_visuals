@@ -8,13 +8,19 @@ const courseRoutes = require('./routes/Courses.js');
 const articleRoutes=require('./routes/Article.js')
 
 const authRoutes = require("./routes/auth");
-
- 
 const app = express();
 
+const helmet = require('helmet');
+
+app.use(helmet());
+
 // Middleware
-app.use(cors());
-app.use(express.json());
+app.use(cors({
+  origin: process.env.FRONTEND_URL || "http://localhost:5173",
+  methods: ["GET", "POST", "PUT", "DELETE"],
+  allowedHeaders: ["Content-Type", "Authorization"],
+}));
+app.use(express.json({ limit: "500kb" }));
  
 // Routes
 app.use('/api/courses', courseRoutes);

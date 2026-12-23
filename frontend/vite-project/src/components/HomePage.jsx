@@ -9,6 +9,10 @@ import {
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import CourseDetail from "./course_components/CourseDetail";
+
+//import backend port url
+import { API_URL } from "../config";
+
 // import Navbar from "./Navbar";
 import axios from "axios"; // ← make sure this is installed: npm install axios
 
@@ -19,6 +23,7 @@ export default function HomePage() {
   const [filteredCourses, setFilteredCourses] = useState([]);
   const [loading, setLoading] = useState(true);
   const [errorMsg, setErrorMsg] = useState(null);
+
 
   useEffect(() => {
     loadCourses();
@@ -33,7 +38,7 @@ export default function HomePage() {
       // const response = await axios.get("/api/courses");
 
       // Option B: full URL – recommended while debugging
-      const response = await axios.get("http://localhost:8000/api/courses");
+      const response = await axios.get(`${API_URL}/api/courses`);
 
       console.log("GET /api/courses → status:", response.status);
       console.log("GET /api/courses → data:", response.data);
@@ -63,7 +68,7 @@ export default function HomePage() {
     const searchTimeout = setTimeout(async () => {
       try {
         const response = await axios.get(
-          `http://localhost:8000/api/courses/search?q=${encodeURIComponent(search.trim())}`
+          `${API_URL}/api/courses/search?q=${encodeURIComponent(search.trim())}`
         );
         console.log("Search result:", response.data);
         setFilteredCourses(response.data || []);

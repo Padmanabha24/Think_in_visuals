@@ -18,7 +18,8 @@ import {
 import LogoutButton from "./LogoutButton";
 import { apiFetch } from "./apiFetch";
 
-const API_BASE = "http://localhost:8000/api";
+// const API_BASE = "http://localhost:8000/api";
+import { API_URL } from "../config";
 
 const DEFAULT_THUMBNAIL =
   "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800";
@@ -81,7 +82,7 @@ function AdminPanel() {
   const fetchCourses = async () => {
     setLoadingCourses(true);
     try {
-      const res = await fetch(`${API_BASE}/courses`);
+      const res = await fetch(`${API_URL}/api/courses`);
       const data = await res.json();
       setCourses(Array.isArray(data) ? data : []);
     } catch (err) {
@@ -93,7 +94,7 @@ function AdminPanel() {
 
   const handleEditCourse = async (item) => {
     try {
-      const res = await fetch(`${API_BASE}/courses/${item._id}`);
+      const res = await fetch(`${API_URL}/api/courses/${item._id}`);
       const fullCourse = res.ok ? await res.json() : item;
 
       const sortedLessons = [...(fullCourse.lessons || [])].sort(
@@ -246,7 +247,7 @@ function AdminPanel() {
   // ================= API CALLS: ARTICLES =================
   const fetchArticles = async () => {
     try {
-      const res = await fetch(`${API_BASE}/article`);
+      const res = await fetch(`${API_URL}/api/article`);
       const data = await res.json();
       setArticles(Array.isArray(data) ? data : []);
     } catch (err) {
@@ -256,7 +257,7 @@ function AdminPanel() {
 
   const handleEditArticle = async (item) => {
     try {
-      const res = await fetch(`${API_BASE}/article/${item.slug || item._id}`);
+      const res = await fetch(`${API_URL}/api/article/${item.slug || item._id}`);
       if (!res.ok) throw new Error("Failed to load article");
       const fullArticle = await res.json();
 

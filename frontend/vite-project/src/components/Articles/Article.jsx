@@ -17,7 +17,9 @@ import {
   Eye,
 } from "lucide-react";
 
-const API_URL = "http://localhost:8000/api/article";
+// const API_URL = "http://localhost:8000/api/article";
+
+import { API_URL } from "../../config";
 
 const getLabel = (article) =>
   (article?.label || article?.lable || article?.category || "General").trim() ||
@@ -68,7 +70,7 @@ export default function Article() {
       try {
         setLoadingList(true);
         setError("");
-        const response = await fetch(API_URL, { signal: controller.signal });
+        const response = await fetch(`${API_URL}/api/article`, { signal: controller.signal });
         if (!response.ok) {
           throw new Error("Could not load articles.");
         }
@@ -119,7 +121,7 @@ useEffect(() => {
     try {
       setLoadingDetail(true);
       const response = await fetch(
-        `${API_URL}/${encodeURIComponent(decodedSlug)}`,
+        `${API_URL}/api/article/${encodeURIComponent(decodedSlug)}`,
         { signal: controller.signal }
       );
       if (!response.ok) {

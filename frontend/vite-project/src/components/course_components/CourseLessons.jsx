@@ -6,7 +6,7 @@ import { useParams, useNavigate } from "react-router-dom";
 import axios from "axios";
 import CourseDetail from "./CourseDetail";
 
-const API_BASE = "http://localhost:8000"; // ← your confirmed backend port
+import { API_URL } from "../../config";
 
 export default function CourseLessons() {
   const { id } = useParams();
@@ -40,9 +40,9 @@ const handleCourseDetailPage = (courseId) => {
     setError(null);
 
     try {
-      console.log(`Fetching: ${API_BASE}/api/courses/${id}`);
+      console.log(`Fetching: ${API_URL}/api/courses/${id}`);
 
-      const response = await axios.get(`${API_BASE}/api/courses/${id}`);
+      const response = await axios.get(`${API_URL}/api/courses/${id}`);
 
       console.log("Course data received:", response.data);
 

@@ -5,7 +5,7 @@ import axios from 'axios';
 import { BookOpen, Users, Clock, Search, Filter } from 'lucide-react';
 // import Navbar from './Navbar';
 
-const API_BASE = "http://localhost:8000";
+import { API_URL } from '../../config';
 
 export default function AllCourses() {
   const [courses, setCourses] = useState([]);
@@ -20,7 +20,7 @@ export default function AllCourses() {
   useEffect(() => {
     const fetchAllCourses = async () => {
       try {
-        const res = await axios.get(`${API_BASE}/api/courses`);
+        const res = await axios.get(`${API_URL}/api/courses`);
         setCourses(res.data || []);
       } catch (err) {
         console.error("Failed to load courses:", err);

@@ -6,6 +6,8 @@ const mongoose = require('mongoose');
 
 const verifyAdmin = require("../middleware/authMiddleware");
 
+const escapeRegex = (str) => str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
 // GET all courses (for homepage)
 router.get('/', async (req, res) => {
   try {
@@ -21,19 +23,20 @@ router.get('/', async (req, res) => {
 // GET courses with search (for homepage search bar)
 router.get('/search', async (req, res) => {
   const { q } = req.query;
-  if (!q) return res.json([]);
-
+  if (typeof q !== 'string' || !q.trim() || q.length > 100) {
+    return res.json([]);
+  }
+  const safeQuery = escapeRegex(q.trim());
   try {
     const courses = await Course.find({
       $or: [
-        { title:     { $regex: q, $options: 'i' } },
-        { category:  { $regex: q, $options: 'i' } },
+        { title: { $regex: safeQuery, $options: 'i' } },
+        { category: { $regex: safeQuery, $options: 'i' } },
       ],
-    }).select('-lessons');
-
+    }).select('-lessons').lean();
     res.json(courses);
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    res.status(500).json({ message: 'Internal server error' });
   }
 });
 
@@ -140,7 +143,7 @@ router.post('/', verifyAdmin, async (req, res) => {
     console.error('Error creating course:', err);
     res.status(500).json({ 
       message: 'Server error while creating course', 
-      error: err.message 
+      message: "Internal server error" 
     });
   }
 });
@@ -179,7 +182,7 @@ router.put('/:id',verifyAdmin, async (req, res) => {
     const updatedCourse = await course.save();
     res.status(200).json(updatedCourse);
   } catch (err) {
-    res.status(500).json({ error: err.message });
+    res.status(500).json({ message: "Internal server error" });
   }
 });
 
@@ -201,7 +204,7 @@ router.delete('/:id', verifyAdmin, async (req, res) => {
       course: deletedCourse,
     });
   } catch (err) {
-    res.status(500).json({ error: err.message });
+    res.status(500).json({ message: "Internal server error" });
   }
 });
 
@@ -235,7 +238,7 @@ router.delete('/:courseId/lessons/:lessonId', verifyAdmin, async (req, res) => {
       course,
     });
   } catch (err) {
-    res.status(500).json({ error: err.message });
+    res.status(500).json({ message: "Internal server error" });
   }
 });
 
