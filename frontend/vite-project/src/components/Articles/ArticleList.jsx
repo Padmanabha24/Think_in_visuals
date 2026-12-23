@@ -230,7 +230,7 @@ export default function ArticleList() {
       try {
         setLoading(true);
         setError('');
-        const response = await fetch(`${API_URL}/api/courses`, { signal: controller.signal });
+        const response = await fetch(`${API_URL}/api/article`, { signal: controller.signal });
         if (!response.ok) throw new Error('We could not load the articles. Please try again.');
         const data = await response.json();
         setArticles(Array.isArray(data) ? data : []);
