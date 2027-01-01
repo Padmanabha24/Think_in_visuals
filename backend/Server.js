@@ -12,6 +12,8 @@ const app = express();
 
 const helmet = require('helmet');
 
+const dns=require("node:dns");
+
 app.use(helmet());
 
 // Middleware

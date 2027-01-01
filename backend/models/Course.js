@@ -1,26 +1,48 @@
 // models/Course.js
-const mongoose = require('mongoose');
-const crypto = require('crypto');
+const mongoose = require("mongoose");
+const crypto = require("crypto");
 
-const lessonSchema = new mongoose.Schema({
-  title: {
-    type: String,
-    required: true,
-    trim: true,
+const lessonSchema = new mongoose.Schema(
+  {
+    title: {
+      type: String,
+      required: true,
+      trim: true,
+    },
+    duration: {
+      type: String,
+      required: true, // e.g. "10 min", "1h 25m", "45 min"
+    },
+    order: {
+      type: Number,
+      required: true,
+      min: 1,
+    },
+    sourceCode: {
+      type: String,
+      default: "",
+    },
+    // Optional future fields
+    videoUrl: String,
+    description: mongoose.Schema.Types.Mixed,
+    codeLang: {
+      type: String,
+      enum: [
+        "javascript",
+        "python",
+        "java",
+        "c",
+        "cpp",
+        "html",
+        "css",
+        "bash",
+        "",
+      ],
+      default: "javascript",
+    }, // can also be Lexical JSON if needed per lesson
   },
-  duration: {
-    type: String,
-    required: true,           // e.g. "10 min", "1h 25m", "45 min"
-  },
-  order: {
-    type: Number,
-    required: true,
-    min: 1,
-  },
-  // Optional future fields
-  videoUrl: String,
-  description: mongoose.Schema.Types.Mixed,   // can also be Lexical JSON if needed per lesson
-}, { _id: true });
+  { _id: true }
+);
 
 const courseSchema = new mongoose.Schema(
   {
@@ -63,13 +85,14 @@ const courseSchema = new mongoose.Schema(
       enum: ["Beginner", "Intermediate", "Advanced"],
       default: "Beginner",
     },
- 
 
-    thumbnail: {                // ← renamed from image → more semantic
+    thumbnail: {
+      // ← renamed from image → more semantic
       type: String,
       required: false,
     },
-    description: {              // ← rich text from LexicalEditor
+    description: {
+      // ← rich text from LexicalEditor
       type: mongoose.Schema.Types.Mixed,
       required: true,
     },
@@ -78,7 +101,6 @@ const courseSchema = new mongoose.Schema(
       type: Number,
       default: 0,
     },
-
 
     published: {
       type: Boolean,
@@ -92,8 +114,6 @@ const courseSchema = new mongoose.Schema(
 
 // Auto-generate slug from title
 // models/Course.js
-
-
 
 courseSchema.pre("save", function () {
   if (this.isModified("title")) {

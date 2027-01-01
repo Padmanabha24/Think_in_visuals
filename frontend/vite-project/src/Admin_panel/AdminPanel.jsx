@@ -17,8 +17,6 @@ import {
 
 import LogoutButton from "./LogoutButton";
 import { apiFetch } from "./apiFetch";
-
-// const API_BASE = "http://localhost:8000/api";
 import { API_URL } from "../config";
 
 const DEFAULT_THUMBNAIL =
@@ -40,6 +38,8 @@ const INITIAL_LESSON = {
   order: 1,
   videoUrl: "",
   description: "",
+  codeLang: "javascript",
+  sourceCode: "",
 };
 
 const INITIAL_ARTICLE = {
@@ -209,6 +209,8 @@ function AdminPanel() {
           : lesson.description
           ? JSON.stringify(lesson.description)
           : "",
+      codeLang: lesson.codeLang || "javascript",
+      sourceCode: lesson.sourceCode || "",
     });
     setEditingLessonIndex(index);
   };
@@ -711,6 +713,11 @@ function AdminPanel() {
                                     <Video size={12} /> Video attached
                                   </span>
                                 )}
+                                {lesson.sourceCode?.trim() && (
+                                  <span className="flex items-center gap-1 text-emerald-600 font-mono">
+                                    <Code size={12} /> {lesson.codeLang || "code"}
+                                  </span>
+                                )}
                               </div>
                             </div>
                             <div className="flex items-center gap-3 shrink-0 ml-4">
@@ -803,6 +810,46 @@ function AdminPanel() {
                           })
                         }
                       />
+
+                      <div className="space-y-2">
+                        <div className="flex items-center justify-between">
+                          <label className="text-xs font-semibold text-slate-600">
+                            Lesson Code Snippet (optional)
+                          </label>
+                          <select
+                            className="px-3 py-1 border rounded-lg bg-white text-xs outline-none focus:ring-2 focus:ring-indigo-500"
+                            value={lessonForm.codeLang}
+                            onChange={(e) =>
+                              setLessonForm({
+                                ...lessonForm,
+                                codeLang: e.target.value,
+                              })
+                            }
+                          >
+                            <option value="javascript">JavaScript</option>
+                            <option value="python">Python</option>
+                            <option value="java">Java</option>
+                            <option value="c">C</option>
+                            <option value="cpp">C++</option>
+                            <option value="html">HTML</option>
+                            <option value="css">CSS</option>
+                            <option value="bash">Bash</option>
+                          </select>
+                        </div>
+
+                        <textarea
+                          rows={5}
+                          placeholder="// Paste lesson code snippet here..."
+                          className="w-full px-3 py-2 border rounded-lg font-mono text-sm bg-slate-900 text-slate-100 outline-none focus:ring-2 focus:ring-indigo-500"
+                          value={lessonForm.sourceCode}
+                          onChange={(e) =>
+                            setLessonForm({
+                              ...lessonForm,
+                              sourceCode: e.target.value,
+                            })
+                          }
+                        />
+                      </div>
 
                       <div className="flex gap-2">
                         <button

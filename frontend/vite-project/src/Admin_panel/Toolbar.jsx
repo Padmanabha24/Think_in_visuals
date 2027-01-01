@@ -15,37 +15,66 @@ export default function Toolbar() {
 
   return (
     <div className="editor-toolbar">
-      <button className="editor-btn" onClick={() => editor.dispatchCommand(UNDO_COMMAND)}>
+      <button
+        className="editor-btn"
+        onClick={() => editor.dispatchCommand(UNDO_COMMAND)}
+      >
         Undo
       </button>
-      <button className="editor-btn" onClick={() => editor.dispatchCommand(REDO_COMMAND)}>
+      <button
+        className="editor-btn"
+        onClick={() => editor.dispatchCommand(REDO_COMMAND)}
+      >
         Redo
       </button>
 
       <div className="h-5 w-px bg-slate-300 mx-1" />
 
-      <button className="editor-btn" onClick={() => editor.dispatchCommand(FORMAT_TEXT_COMMAND, "bold")}>
+      <button
+        className="editor-btn"
+        onClick={() => editor.dispatchCommand(FORMAT_TEXT_COMMAND, "bold")}
+      >
         B
       </button>
-      <button className="editor-btn" onClick={() => editor.dispatchCommand(FORMAT_TEXT_COMMAND, "italic")}>
+      <button
+        className="editor-btn"
+        onClick={() => editor.dispatchCommand(FORMAT_TEXT_COMMAND, "italic")}
+      >
         I
       </button>
-      <button className="editor-btn" onClick={() => editor.dispatchCommand(FORMAT_TEXT_COMMAND, "underline")}>
+      <button
+        className="editor-btn"
+        onClick={() => editor.dispatchCommand(FORMAT_TEXT_COMMAND, "underline")}
+      >
         U
       </button>
-      <button className="editor-btn" onClick={() => editor.dispatchCommand(FORMAT_TEXT_COMMAND, "strikethrough")}>
+      <button
+        className="editor-btn"
+        onClick={() =>
+          editor.dispatchCommand(FORMAT_TEXT_COMMAND, "strikethrough")
+        }
+      >
         S
       </button>
 
       <div className="h-5 w-px bg-slate-300 mx-1" />
 
-      <button className="editor-btn" onClick={() => editor.dispatchCommand(FORMAT_ELEMENT_COMMAND, "h1")}>
+      <button
+        className="editor-btn"
+        onClick={() => editor.dispatchCommand(FORMAT_ELEMENT_COMMAND, "h1")}
+      >
         H1
       </button>
-      <button className="editor-btn" onClick={() => editor.dispatchCommand(FORMAT_ELEMENT_COMMAND, "h2")}>
+      <button
+        className="editor-btn"
+        onClick={() => editor.dispatchCommand(FORMAT_ELEMENT_COMMAND, "h2")}
+      >
         H2
       </button>
-      <button className="editor-btn" onClick={() => editor.dispatchCommand(FORMAT_ELEMENT_COMMAND, "h3")}>
+      <button
+        className="editor-btn"
+        onClick={() => editor.dispatchCommand(FORMAT_ELEMENT_COMMAND, "h3")}
+      >
         H3
       </button>
 
@@ -72,8 +101,9 @@ export default function Toolbar() {
       </button>
 
       <button
+        type="button"
         className="editor-btn"
-        onClick={() => editor.dispatchCommand(FORMAT_ELEMENT_COMMAND, "code")}
+        onClick={() => editor.dispatchCommand(FORMAT_TEXT_COMMAND, "code")}
       >
         Code
       </button>
