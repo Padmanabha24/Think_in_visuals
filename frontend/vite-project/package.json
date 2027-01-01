@@ -10,6 +10,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@lexical/code": "^0.54.0",
     "@lexical/react": "^0.54.0",
     "@tailwindcss/vite": "^4.1.17",
     "axios": "^1.23.0",
